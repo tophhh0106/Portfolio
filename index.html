@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gabayno Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <img src="pics/logo.png" alt="Logo" class="logo-img">
+
+    <nav class="desktop-nav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects-section">Projects</a></li>
+      </ul>
+    </nav>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">☰</button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="#" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#" onclick="closeMenu()">Skills</a>
+    <a href="#projects-section" onclick="closeMenu()">Projects</a>
+  </nav>
+
+<div class="hero-parallax" role="banner">
+<div class="info">
+<h3 id="home1">Gabayno <span>Christopher.</span></h3>
+ <h1 id="home2">WEB DEVELOPER</h1>
+<div class="hero-buttons">
+  <a href="learn.html" class="btn" id="home3">LEARN HTML</a>
+      </div>
+ </div>
+</div>
+
+
+  <section id="about">
+    <div class="about-container">
+      <div class="about-img">
+        <img src="pics/picKo.png" alt="About Image">
+      </div>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          I am Christopher M. Gabayno, a 3rd-year BS Information Technology student and scholar at the Polytechnic University of the Philippines. I chose the BSIT program because I have always been interested in understanding how technology works behind everyday digital tools. This interest motivates me to study how systems function, how applications are developed, and how different components in technology connect and operate together.<br></br>
+          I value continuous learning and personal growth. I also enjoy solving puzzles, particularly Rubik’s cubes, which help me develop patience, focus, and analytical thinking. I bring this same approach when working on academic tasks and solving technical challenges.<br> </br>
+          As I continue my studies, I aim to strengthen my skills further and gain practical experience by participating in meaningful projects and opportunities. My goal is to build a career where I can contribute effectively, collaborate with others, and remain open to learning as technology continues to evolve. <br></br>
+          <a href="resume.pdf" download>Download Resume</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="cards" id="cards">
+      <h1>Skills</h1>
+
+      <div class="card card__one">
+        <div class="card__bg"></div>
+        <div class="card__img" style="background-image: url('pics/html.png');"></div>
+        <div class="card__text">
+          <p class="card__title">HTML</p>
+        </div>
+      </div>
+
+      <div class="card card__two">
+        <div class="card__bg"></div>
+        <div class="card__img" style="background-image: url('pics/css.png');"></div>
+        <div class="card__text">
+          <p class="card__title">CSS</p>
+        </div>
+      </div>
+
+      <div class="card card__three">
+        <div class="card__bg"></div>
+        <div class="card__img" style="background-image: url('pics/js.png');"></div>
+        <div class="card__text">
+          <p class="card__title">Java<br></br>Script</p>
+        </div>
+      </div>
+
+      <div class="card card__four">
+        <div class="card__bg"></div>
+        <div class="card__img" style="background-image: url('pics/python.png');"></div>
+        <div class="card__text">
+          <p class="card__title">Python</p>
+        </div>
+      </div>
+
+      <div class="card card__five">
+        <div class="card__bg"></div>
+        <div class="card__img" style="background-image: url('pics/sql.png');"></div>
+        <div class="card__text">
+          <p class="card__title">SQL</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="projects-section">
+    <h2>My Projects</h2>
+    <div class="gallery-container">
+
+      <div class="flip-card-3d">
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <img src="pics/firstWebImg.png" alt="First Website">
+          </div>
+          <div class="flip-card-face flip-card-back">
+            <h4>My first Website Development</h4>
+            <p>My first website was a project replicating the PUP official website, containing almost the same content. This activity was very challenging because I had to learn everything on my own, from designing layouts to coding the pages, but despite the difficulties, I successfully completed and passed it</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card-3d" style="--f:.12;--r:5px">
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <img src="pics/project2.png" alt="mobapp">
+          </div>
+          <div class="flip-card-face flip-card-back">
+            <h4>Mobile App Development</h4>
+            <p>My first mobile app, built with FlutterFlow, is an educational module on SDG 16, teaching users about human rights and legal protections. It was my first time using FlutterFlow, and creating it was a rewarding challenge</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card-3d" style="--f:.12;--r:5px">
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <img src="pics/posProject.png" alt="POS">
+          </div>
+          <div class="flip-card-face flip-card-back">
+            <h4>POS SYSTEM</h4>
+            <p>Our group developed a POS system featuring a barcode scanner, printable receipts, an admin panel, and other essential functions. The project allowed us to apply teamwork and practical skills to create a fully functional system</p>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <footer>
+    <div class="footer_content">
+      <div class="container">
+
+        <div class="col contact-col">
+          <p class="logo">Gabayno Portfolio</p>
+
+          <p><ion-icon name="location"></ion-icon>
+            Blk 40 Lot 39 River St., Kelsey Hills Muzon, CSJDM Bulacan
+          </p>
+
+          <p><ion-icon name="mail"></ion-icon>
+            christophergabayno0106@gmail.com
+          </p>
+
+          <p><ion-icon name="call"></ion-icon>
+            0946-716-7986
+          </p>
+        </div>
+
+        <div class="social_media_link">
+          <a href="https://www.facebook.com/t.opphhh" target="_blank" rel="noopener noreferrer" title="Facebook">
+            <ion-icon class="icon" name="logo-facebook"></ion-icon>
+          </a>
+
+          <a href="https://www.instagram.com/t.ph_chrs/" target="_blank" rel="noopener noreferrer" title="Instagram">
+            <ion-icon class="icon" name="logo-instagram"></ion-icon>
+          </a>
+
+          <a href="https://www.tiktok.com/@t.ophhhh" target="_blank" rel="noopener noreferrer" title="TikTok">
+            <ion-icon class="icon" name="logo-tiktok"></ion-icon>
+          </a>
+
+          <a href="https://github.com/tophhh0106" target="_blank" rel="noopener noreferrer" title="GitHub">
+            <ion-icon class="icon" name="logo-github"></ion-icon>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer_copyright">
+        Copyright © 2025 Christopher's Portfolio
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

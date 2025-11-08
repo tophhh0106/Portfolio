@@ -1,0 +1,666 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Press Start 2P", system-ui;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================
+  NAVBAR
+  ============================ */
+.navbar {
+  width: 100%;
+  padding: 18px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  z-index: 999;
+}
+
+.logo-img {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+}
+
+.desktop-nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.desktop-nav a {
+  color: #ffffff;
+  text-shadow: 3px 10px 5px #000000;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* mobile slide nav */
+.mobile-nav {
+  position: fixed;
+  right: -100%;
+  top: 0;
+  height: 100vh;
+  width: 260px;
+  background: rgba(255,255,255,0.98);
+  padding: 90px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: right .35s ease;
+  z-index: 1000;
+}
+
+.mobile-nav.open {
+  right: 0;
+}
+
+.mobile-nav a {
+  color: #453e3e;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.mobile-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ============================
+  HERO / PARALLAX
+  ============================ */
+.hero-parallax {
+  height: 100vh;
+  width: 100%;
+  background: url("pics/background.png") no-repeat center center/cover;
+  background-attachment: fixed; /* preserve parallax */
+  display: flex;
+  align-items: center;
+  padding-left: 8%;
+  padding-top: 70px; /* avoid overlap from fixed navbar */
+}
+
+.info {
+  max-width: 520px;
+}
+
+.info h3 {
+  font-size: 24px;
+  color: #a0b7dd;
+  margin-bottom: 6px;
+  text-shadow: 2px 4px 5px #000000;
+}
+
+.info h3 span {
+  color: #293241;
+  text-shadow: 2px 4px 5px #ffffff;
+}
+
+.info h1 {
+  font-size: 68px;
+  font-weight: 800;
+  color: #293241;
+  line-height: 78px;
+  margin: 6px 0 18px;
+  text-shadow: 2px 4px 5px #ffffff;
+}
+
+.btn {
+  margin-top: 12px;
+  padding: 12px 26px;
+  
+  background: #555;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ============================
+  ABOUT
+  ============================ */
+#about {
+  width: 100%;
+  padding: 100px 8%;
+  display: flex;
+  justify-content: center;
+  /* 🛠️ FIXED: Gradient ends at #BEEAF0 to match the start of the skills section */
+  background: linear-gradient(to bottom, #94b9ff, #BEEAF0);
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.about-img img {
+  height: 450px;
+  width: 350px;
+  background-image: url('p');
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.about-text h2 {
+  font-size: 36px;
+  color: #453e3e;
+  margin-bottom: 18px;
+}
+
+.about-text p {
+  font-size: 10px;
+  color: #333;
+  line-height: 26px;
+  max-width: 650px;
+}
+
+/* ============================
+  CARDS SECTION (SKILLS)
+  ============================ */
+.skills {
+  width: 100%;
+  height: 40%;
+  padding: 80px 8%;
+  display: flex;
+  justify-content: center;
+  /* 🛠️ FIXED: Solid background matching the end of the about section to remove gap */
+  background: linear-gradient(to bottom, #BEEAF0, #BEEAF0);
+}
+
+.cards {
+  background: #ceeef7;
+  border-radius: 15px;
+  box-shadow: 0px 10px 20px 20px rgba(0,0,0,0.17);
+  padding: 20px 35px;
+  margin-top: 10;
+  text-align: center;
+  transform-style: preserve-3d;
+  perspective: 1800px;
+  /* starting 3D tilt (optional) */
+  transform: rotateX(6deg) rotateY(8deg);
+  min-width: 595px;
+  display: inline-block;
+}
+
+.cards h3 {
+  color: #eb285d;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.cards h1 {
+  color: #3e3e42;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  transform: translateZ(35px);
+}
+
+.card {
+  border-radius: 15px;
+  box-shadow: 5px 5px 20px -5px rgba(0,0,0,0.6);
+  display: inline-block;
+  height: 250px;
+  overflow: hidden;
+  perspective: 1200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateZ(35px);
+  transition: transform 200ms ease-out;
+  width: 175px;
+  margin-right: 30px;
+  text-align: center;
+  vertical-align: top;
+  background: #000; /* helps show images with transparent bg */
+}
+
+.card:last-child {
+  margin-right: 0;
+}
+
+.cards .card:nth-child(1) .card__img {
+  width: 85%;            /* make it larger */
+  height: 85%;           /* make it larger */
+  top: 40%;              /* raise it upward (default 50%) */
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.card__img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 85%;
+  height: 85%;
+  transform: translate(-50%, -50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+.card__bg {
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  right: -50px;
+  bottom: -50px;
+  transform: translateZ(-50px);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Card specific backgrounds */
+.card__one .card__bg {
+  background-image: url('pics/htmlbg.png');
+}
+.card__two .card__bg {
+  background-image: url('pics/cssbg.png');
+}
+.card__three .card__bg {
+  background-image: url('pics/jsbg.png');
+}
+.card__four .card__bg {
+  background-image: url('pics/pythonbg.png');
+}
+
+.card__five .card__bg {
+  background-image: url('pics/sqlbg.png');
+}
+
+/* Text overlay */
+.card__text {
+  position: absolute;
+  bottom: 0;
+  height: 70px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+  z-index: 2;
+}
+
+.card__title {
+  color: #ffffff;
+  text-shadow: 2px 4px 5px #534f4f;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.card__bg {
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.card__img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  height: 70%;
+  transform: translate(-50%, -50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hover zoom */
+.card:hover {
+  transform: translateZ(60px);
+  box-shadow: 5px 5px 20px -7px rgba(0,0,0,0.5);
+}
+
+/* Active on click (slightly bigger) */
+.card.active {
+  transform: translateZ(80px) scale(1.05);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+/* ============================
+  PROJECTS / FLIP CARD GALLERY
+  ============================ */
+.projects-section {
+  width: 100%;
+  padding: 80px 8%;
+  background: #beeaf0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.projects-section h2 {
+  color: #636060;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  text-shadow: 2px 4px 5px #000000;
+}
+
+.gallery-container {
+  /* MODIFIED: Use flex to allow natural wrapping on desktop */
+  display: flex; 
+  justify-content: center; /* Center the cards horizontally */
+  flex-wrap: wrap; 
+  gap: 30px;
+  max-width: 1200px; /* Limit max width for spacing */
+  width: 100%;
+}
+
+/* FLIP CARD STRUCTURE */
+.flip-card-3d {
+  --f: .1; /* default parallax factor */
+  --r: 10px; /* default radius */
+  
+  --_f: calc(100%*var(--f)/(1 + var(--f)));
+  --_a: calc(90deg*var(--f));
+
+  width: 250px; 
+  aspect-ratio: calc(1 + var(--f));
+  position: relative;
+  perspective: 1000px; 
+  cursor: pointer;
+}
+
+/* Inner card handles the 3D flip */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+/* 🔄 Flip on hover */
+.flip-card-3d:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front and Back common styles */
+.flip-card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--r); 
+  overflow: hidden;
+}
+
+/* FRONT FACE: Applies the exact 3D tilt/clip-path effect from your source code */
+.flip-card-front {
+  /* Initial state: tilt right, clip right */
+  clip-path: inset(0 var(--_f) 0 0 round var(--r));
+  transform: perspective(400px) rotateY(var(--_a));
+  transition: .5s;
+  z-index: 2; 
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* BACK FACE: The description side (FIXED FOR FONT/TEXT OVERFLOW) */
+.flip-card-back {
+  background: #3e3e42;
+  color: white;
+  transform: rotateY(180deg); 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  /* FIX: Ensure the back face uses a standard font by default */
+  font-family: Arial, sans-serif;
+}
+
+.flip-card-back h4 {
+  font-size: 14px; 
+  margin-bottom: 10px;
+  text-shadow: none;
+  /* Keep the title retro */
+  font-family: "Press Start 2P", system-ui; 
+}
+
+.flip-card-back p {
+  font-size: 8px; /* Forced small size for wrapping */
+  line-height: 1.6; 
+  /* Use a standard font for wrapping text */
+  font-family: Arial, sans-serif;
+}
+
+/* ============================
+  FOOTER
+  ============================ */
+footer {
+  background-color: #90d8fc;
+  color: #858484;
+  text-align: center;
+  padding-top: 2rem;
+}
+
+/* Contact section centered */
+.contact-col {
+  max-width: 600px;
+  margin: 0 auto 1.8rem auto;
+}
+
+.contact-col .logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #747373;
+  margin-bottom: 16px;
+}
+
+.contact-col p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  margin: 6px 0;
+}
+
+.social_media_link {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 1.2rem;
+}
+
+.icon {
+  font-size: 32px;
+  color: #434343;
+  transition: .3s;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+  color: #383a39;
+}
+
+.footer_copyright {
+  background-color: #93e0ff;
+  padding: 0.9rem 10px;
+  text-align: center;
+  font-size: 8px;
+}
+
+/* ============================
+  RESPONSIVE BREAKPOINTS
+  ============================ */
+
+/* Tablet */
+@media (max-width: 991px) {
+
+  .hero-parallax {
+    padding-left: 6%;
+    padding-top: 68px;
+  }
+
+  .info h1 {
+    font-size: 52px;
+    line-height: 58px;
+  }
+
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-img img {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* 🛠️ MODIFIED: Adjust flip card size for tablets */
+  .flip-card-3d {
+    width: 220px; 
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  
+  .desktop-nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: inline-block;
+  }
+
+  .hero-parallax {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .info h1 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .about-container {
+    gap: 22px;
+  }
+
+  .about-img img {
+    width: 250px;
+    height: 250px;
+  }
+
+  /* Cards adapt on small screens (Skills Section) */
+  .cards {
+    transform: none;
+    min-width: auto;
+    padding: 25px;
+    /* 🛠️ MODIFIED: Stack cards vertically */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+  }
+
+
+  /* 🛠️ MODIFIED: Set consistent size, add vertical spacing */
+  .card {
+    width: 175px; /* Wider for better viewing when stacked */
+    height: 250px; 
+    margin-right: 0; /* Remove horizontal margin */
+    margin-top: 20px; /* Add requested top margin */
+  }
+  
+  /* 🛠️ NEW RULE: Remove top margin from the first card only */
+  .card:first-child {
+    margin-top: 0;
+  }
+  
+  /* Projects Section Mobile */
+  .gallery-container {
+    /* grid-auto-flow: row; */
+    gap: 20px;
+  }
+  
+  .flip-card-3d {
+    width: 90%; /* Make cards wider on mobile */
+    max-width: 300px;
+    --f: .07; /* slight adjustment for smaller screens */
+  }
+
+  .projects-section {
+    padding: 60px 5%;
+  }
+
+  .projects-section h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  /* Footer stacks to single column on mobile and centers */
+  .footer_content .container {
+    display: flex; /* ADDED: To enable flex layout */
+    flex-direction: column; /* ADDED: To stack items vertically */
+    text-align: center;
+  }
+
+  .col {
+    text-align: center;
+  }
+
+  .footer_content p {
+    justify-content: center;
+  }
+
+  /* Slide-in menu visible but offscreen by default */
+  .mobile-nav {
+    width: 80%;
+    right: -100%;
+    padding-top: 80px;
+  }
+}
